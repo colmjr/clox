@@ -1,0 +1,3 @@
+#+author: Colm Rafferty
+* Description
+This is the implementation of the bytecode vm interpreter in [[https://craftinginterpreters.com/][Crafting Interpreters]] in C.

@@ -1,0 +1,4 @@
+/.projectile
+*.d
+*.o
+/clox
