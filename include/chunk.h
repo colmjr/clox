@@ -10,10 +10,21 @@ typedef enum {
 } OpCode;
 
 typedef struct {
+    int line;
+    int length;
+} LineEntry;
+// Running line count
+typedef struct {
+    int count;
+    int capacity;
+    LineEntry *lines;
+} LineRun;
+
+typedef struct {
     int count;
     int capacity;
     uint8_t *code;
-    int *lines;
+    LineRun linerun;
     ValueArray constants;
 } Chunk;
 
@@ -21,5 +32,10 @@ void initChunk(Chunk *chunk);
 void writeChunk(Chunk *chunk, uint8_t byte, int line);
 int addConstant(Chunk *chunk, Value value);
 void freeChunk(Chunk *chunk);
+
+void initLineRun(LineRun *linerun);
+void writeLineRun(LineRun *linerun, int line);
+void freeLineRun(LineRun *linerun);
+int getLine(const LineRun *linerun, int offset);
 
 #endif
